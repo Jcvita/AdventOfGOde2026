@@ -25,33 +25,9 @@ func byte_to_reverse_ring_index(b byte) (int, error) {
 	}
 }
 
-// // r = 0, o = 1, y = 2, g = 3, b = 4, v = 5
-// func byte_to_ring_position(b byte) (int, error) {
-
-// }
-
-// // increments ring position until next color
-// // returns number of steps walked
-// func roygbv_ring_walk(ring_position *int, next_color int) int {
-// 	var steps int
-
-// 	if next_color > *ring_position {
-// 		steps = next_color - *ring_position
-// 	} else if next_color < *ring_position {
-// 		steps = (next_color + 1) + (5 - *ring_position)
-// 	} else {
-// 		return 6
-// 	}
-
-// 	*ring_position = next_color
-// 	return steps
-
-// }
-
 // the total steps will be calculated by counting each of the colors, adding 6 for every r,
-// then going through the colors backwards (r, v, b, g, y, o) and adding 6 minus distance to the next color for the first instance,
-// then 6 times the remaining count
-
+// then going through the colors backwards (r, v, b, g, y, o) and adding 6 minus distance to the next color for the first step,
+// then add 6 times the remaining count
 func main() {
 	// {r, v, b, g, y, o}
 	color_counts := []int{0, 0, 0, 0, 0, 0}
